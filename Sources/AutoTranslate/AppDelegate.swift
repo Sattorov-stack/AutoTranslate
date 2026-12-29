@@ -46,6 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         startWhenTrusted()
         Warmup.start()
+        AutoTranslateGuideController.shared.showIfFirstLaunch()
     }
 
     // MARK: Разрешения
@@ -213,6 +214,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         menu.addItem(.separator())
+        menu.addItem(item("Инструкция…", #selector(openGuide)))
         menu.addItem(item("Настройки…", #selector(openSettings), key: ","))
         let quit = NSMenuItem(title: "Выход", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
@@ -224,6 +226,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if !key.isEmpty && key != "," { i.keyEquivalentModifierMask = [.control, .option] }
         if let on { i.state = on ? .on : .off }
         return i
+    }
+
+    @objc func openGuide() {
+        AutoTranslateGuideController.shared.show()
     }
 
     @objc func openSettings() {

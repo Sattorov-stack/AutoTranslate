@@ -12,6 +12,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/Contents/MacOS" "$OUT/Contents/Resources"
 cp "$BIN" "$OUT/Contents/MacOS/$APP"
 cp Resources/Info.plist "$OUT/Contents/Info.plist"
+[ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$OUT/Contents/Resources/AppIcon.icns"
 
 # Постоянная подпись нужна, чтобы macOS не сбрасывала разрешение «Универсальный доступ» после каждой сборки.
 SIGN_ID="${SIGN_ID:-}"
